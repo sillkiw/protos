@@ -1,0 +1,20 @@
+version: '3'
+
+tasks:
+  proto:
+    desc: Generate Go code from proto files
+    cmds:
+      - mkdir -p ./gen/go
+      - |
+        protoc \
+          -I proto \
+          --go_out=./gen/go \
+          --go_opt=paths=source_relative \
+          --go-grpc_out=./gen/go \
+          --go-grpc_opt=paths=source_relative \
+          proto/sso/v1/sso.proto
+
+  tidy:
+    desc: Run go mod tidy
+    cmds:
+      - go mod tidy
